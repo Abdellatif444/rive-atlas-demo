@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rive Atlas, appartements neufs face à l'oued (démo)</title>
+<meta name="description" content="Démonstration : 45 appartements fictifs face à l'oued, du studio de 49 m² au trois-pièces de 84 m², à explorer étage par étage, avec plans et images de synthèse.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rive Atlas, appartements neufs face à l'oued (démo)">
+<meta property="og:description" content="Survolez l'immeuble, ouvrez la coupe d'un étage et choisissez un logement : plan, surface, exposition. Immeuble fictif, images de synthèse.">
+<meta property="og:url" content="https://abdellatif444.github.io/rive-atlas-demo/">
+<meta property="og:image" content="https://abdellatif444.github.io/rive-atlas-demo/media/og.jpg">
+<meta property="og:image:alt" content="Vue aérienne au crépuscule de la résidence Rive Atlas au bord de l'oued, image de synthèse">
+<meta property="og:locale" content="fr_MA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M9 24V9h8a5 5 0 0 1 0 10h-3l6 5' fill='none' stroke='%23f0c38c' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/frames/f001.webp" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ApartmentComplex","name":"Rive Atlas (démonstration, immeuble fictif)",
+"description":"Démonstration d'un site de vente sur plan : immeuble fictif de 45 appartements face à l'oued, du studio au trois-pièces, avec toit-terrasse partagé.",
+"image":"https://abdellatif444.github.io/rive-atlas-demo/media/og.jpg","url":"https://abdellatif444.github.io/rive-atlas-demo/","numberOfAccommodationUnits":45,
+"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Toit-terrasse partagé","value":true},{"@type":"LocationFeatureSpecification","name":"Ascenseur","value":true},{"@type":"LocationFeatureSpecification","name":"Balcon filant côté oued","value":true}],
+"accommodationFloorPlan":[
+{"@type":"FloorPlan","name":"Studio","numberOfRooms":1,"numberOfBedrooms":0,"floorSize":{"@type":"QuantitativeValue","value":49,"unitCode":"MTK"},"numberOfAccommodationUnits":10},
+{"@type":"FloorPlan","name":"Deux pièces","numberOfRooms":2,"numberOfBedrooms":1,"floorSize":{"@type":"QuantitativeValue","minValue":56,"maxValue":63,"unitCode":"MTK"},"numberOfAccommodationUnits":30},
+{"@type":"FloorPlan","name":"Trois pièces","numberOfRooms":3,"numberOfBedrooms":2,"floorSize":{"@type":"QuantitativeValue","value":84,"unitCode":"MTK"},"numberOfAccommodationUnits":5}]}
+</script>
+<style>
+:root{--ink:#0b1220;--glass:rgba(11,17,29,.66);--line:rgba(255,255,255,.14);--txt:#eef1f4;--muted:#a7b1bd;--warm:#f0c38c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--txt);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{text-decoration:none;line-height:1.15}
+.brand b{display:block;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabs button{border:0;background:none;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;color:var(--muted);min-height:38px}
+.tabs button[aria-current="true"]{background:var(--txt);color:var(--ink)}
+.sales{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+
+#story{position:relative;height:620vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05080e}
+#seq{position:absolute;inset:0;width:100%;height:100%;display:block}
+.veil{position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,rgba(7,11,20,.8),rgba(7,11,20,0));pointer-events:none;transition:opacity .5s}
+.veil.off{opacity:0}
+
+.copy{position:absolute;left:40px;bottom:46px;max-width:560px;transition:opacity .5s,transform .5s}
+.copy.off{opacity:0;transform:translateY(14px);pointer-events:none}
+h1{margin:0;font-weight:600;font-size:clamp(52px,8.4vw,118px);line-height:.92;letter-spacing:-.035em}
+.copy p{margin:16px 0 0;font-size:17px;line-height:1.5;color:#d8dee5;max-width:440px}
+.figs{display:flex;gap:34px;margin:26px 0 0;padding:0}
+.figs div{margin:0}
+.figs dt{font-size:13px;color:var(--muted)}
+.figs dd{margin:4px 0 0;font-size:26px;font-weight:500;letter-spacing:-.01em}
+.cap h2{margin:0;font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.025em}
+.homes{left:auto;right:auto;top:84px;bottom:auto;left:50%;transform:translateX(-50%);text-align:center;max-width:none;white-space:nowrap}
+.homes.off{transform:translate(-50%,-10px)}
+.homes h2{font-size:clamp(22px,2.4vw,30px)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--muted);transition:opacity .4s}
+
+.floors{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .4s}
+.floors.off{opacity:0;pointer-events:none}
+.floors button{width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.floors button[aria-pressed="true"]{background:var(--warm);color:var(--ink)}
+
+#hs{position:absolute;inset:0;pointer-events:none}
+.hs{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid rgba(240,195,140,.8);background:rgba(11,17,29,.82);font-size:12px;font-weight:600;cursor:pointer;pointer-events:auto;transition:background .2s,color .2s,opacity .35s}
+.hs:hover,.hs.sel{background:var(--warm);color:var(--ink)}
+.hs.hide{opacity:0;pointer-events:none}
+.tip{position:fixed;left:0;top:0;z-index:35;padding:10px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip b{display:block;font-size:14px}
+.tip.on{opacity:1}
+.skip{position:fixed;left:16px;top:-60px;z-index:80;padding:10px 14px;border-radius:10px;background:var(--txt);color:var(--ink);font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#liste{padding:110px 40px 40px;background:var(--ink)}
+#liste .in{max-width:980px;margin:0 auto}
+#liste h2{margin:0;font-size:clamp(34px,4.4vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em}
+#liste p{color:#cfd6de;font-size:17px;line-height:1.55;max-width:640px}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:500}
+details{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+.tbtn{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;min-height:40px}
+.tbtn:hover{border-color:var(--warm)}
+.cta2{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line);margin-top:10px;text-decoration:none;font-weight:600}
+@media (max-width:760px){#liste{padding:80px 18px 30px}.hide-sm{display:none}th,td{padding:10px 6px}}
+.tip img{display:block;width:220px;height:124px;object-fit:cover;border-radius:7px;margin:0 0 8px}
+.thumbs{display:flex;gap:8px;margin:0 0 14px}
+.thumbs button{flex:1;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-pressed="true"]{border-color:var(--warm)}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+
+.panel{position:fixed;z-index:40;top:84px;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));overflow:auto;padding:22px;border-radius:18px;background:rgba(11,17,29,.92);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translateX(calc(100% + 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.panel.open{transform:none;visibility:visible}
+.panel .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;cursor:pointer}
+.panel small{color:var(--muted);font-size:13px}
+.panel h3{margin:4px 0 16px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1;padding-right:44px}
+.panel .ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 12px}
+.plan{background:#f4f1ec;border-radius:12px;padding:14px}
+.plan svg{display:block;width:100%;height:auto}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:18px 0}
+.specs dt{font-size:13px;color:var(--muted)}
+.specs dd{margin:3px 0 0;font-size:16px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:999px;background:var(--txt);color:var(--ink);font-weight:600;text-decoration:none}
+.panel .note{font-size:13px;color:var(--muted);line-height:1.45;margin:14px 0 0}
+
+#rue{position:relative;height:100vh;height:100svh;overflow:hidden}
+#rue video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#rue .copy{z-index:2}
+#rue .veil{z-index:1}
+.vbtn{position:absolute;z-index:2;right:24px;bottom:24px;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:10px 14px;font-size:13px;cursor:pointer;min-height:40px}
+
+#contact{position:relative;padding:120px 40px 90px;background:#0e1626;border-top:1px solid var(--line)}
+#contact .in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+#contact h2{margin:0;font-size:clamp(34px,4.4vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em}
+#contact p{color:#cfd6de;font-size:17px;line-height:1.55;margin:18px 0 0}
+#contact .choice{padding:22px;border:1px solid var(--line);border-radius:16px}
+#contact .choice b{display:block;font-size:20px;font-weight:600;margin-top:4px}
+#contact .choice .cta{margin-top:20px}
+footer{padding:26px 40px;font-size:13px;color:var(--muted);background:#0e1626;line-height:1.5}
+.demo{position:fixed;z-index:20;right:16px;bottom:12px;font-size:12px;color:var(--muted);pointer-events:none;text-shadow:0 1px 6px #000}
+.loader{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--ink);font-size:14px;color:var(--muted);transition:opacity .6s}
+.loader.done{opacity:0;pointer-events:none}
+
+@media (max-width:760px){
+  .top{padding:14px 16px;flex-wrap:wrap}
+  .brand span,.sales{display:none}
+  .tabs button{padding:8px 11px;font-size:13px}
+  .copy{left:18px;right:18px;bottom:64px}
+  .copy p{font-size:16px}
+  .figs{gap:20px}
+  .figs dd{font-size:21px}
+  .homes{top:auto;bottom:44px;left:18px;right:18px;width:auto;transform:none;white-space:normal}
+  .homes.off{transform:translateY(10px)}
+  .homes h2{font-size:22px}
+  .floors{right:auto;left:50%;top:70px;transform:translateX(-50%);flex-direction:row}
+  .panel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:78vh;transform:translateY(calc(100% + 24px))}
+  #contact{padding:80px 18px 60px}
+  #contact .in{grid-template-columns:1fr;gap:30px}
+  footer{padding:22px 18px 48px}
+}
+@media (prefers-reduced-motion:reduce){.copy,.panel,.floors,.veil{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#liste">Aller à la liste des logements</a>
+
+<header class="top">
+  <a class="brand" href="#story"><b>Rive Atlas</b><span>Résidence au bord de l'oued</span></a>
+  <nav class="tabs" aria-label="Vues de l'immeuble">
+    <button data-go="homes" aria-current="false">Logements</button>
+    <button data-go="roof" aria-current="false">Terrasse</button>
+    <button data-go="street" aria-current="false">Rue</button>
+  </nav>
+  <a class="sales" href="#contact">Bureau de vente</a>
+</header>
+
+<main>
+<section id="story" aria-label="Visite de l'immeuble">
+  <div class="stage">
+    <img class="poster" src="media/frames/f001.webp" width="960" height="540" fetchpriority="high" alt="Vue aérienne au crépuscule de la résidence Rive Atlas au bord de l'oued, image de synthèse">
+    <canvas id="seq" role="img" aria-label="Survol de l'immeuble, du ciel au toit-terrasse, puis coupe d'un étage avec ses neuf logements"></canvas>
+    <div class="veil" id="veil"></div>
+    <div class="copy" data-stage="hero">
+      <h1>Rive Atlas</h1>
+      <p>Quarante-cinq logements face à l'oued, du studio au trois-pièces, et un toit-terrasse pour tous les habitants.</p>
+      <dl class="figs">
+        <div><dt>Logements</dt><dd>45</dd></div>
+        <div><dt>Étages</dt><dd>5</dd></div>
+        <div><dt>Surfaces</dt><dd>49 à 84 m²</dd></div>
+      </dl>
+    </div>
+    <div class="copy cap off" data-stage="roof">
+      <h2>Le toit est à tout le monde</h2>
+      <p>Une pergola, des bacs plantés, des tables et des transats. On y monte par l'ascenseur.</p>
+    </div>
+    <div class="copy cap homes off" data-stage="homes">
+      <h2>Choisissez un logement</h2>
+    </div>
+    <div class="floors off" id="floors" role="group" aria-label="Étage">
+      <button data-l="5" aria-pressed="false">5e</button>
+      <button data-l="4" aria-pressed="true">4e</button>
+      <button data-l="3" aria-pressed="false">3e</button>
+      <button data-l="2" aria-pressed="false">2e</button>
+      <button data-l="1" aria-pressed="false">1er</button>
+    </div>
+    <div id="hs"></div>
+    <div class="hint" id="hint">Faites défiler pour survoler l'immeuble</div>
+  </div>
+</section>
+
+<section id="rue" aria-label="Côté rue">
+  <video id="vrue" src="media/rue.mp4" poster="media/04_rue.jpg" muted loop playsinline preload="none"></video>
+  <div class="veil"></div>
+  <div class="copy">
+    <h2 style="margin:0;font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.025em">Côté rue</h2>
+    <p>Des commerces au rez-de-chaussée et l'entrée des logements au centre, à deux pas des quais.</p>
+  </div>
+  <button class="vbtn" id="vbtn" aria-pressed="false">Pause</button>
+</section>
+
+<section id="liste" aria-labelledby="listeTitre">
+  <div class="in">
+    <h2 id="listeTitre">Les logements</h2>
+    <p>Neuf logements par étage, du 1er au 5e, sur le même plan. Côté oued, un balcon filant ; côté rue, des pièces plus calmes. Chaque fiche montre le plan, la surface et l'exposition, sans formulaire à remplir.</p>
+    <table>
+      <caption class="hide-sm" style="text-align:left;color:var(--muted);font-size:13px;padding-bottom:8px">Types de logements de la résidence (immeuble fictif)</caption>
+      <thead><tr><th scope="col">Type</th><th scope="col">Surface</th><th scope="col">Pièces</th><th scope="col">Nombre</th><th scope="col" class="hide-sm">Exposition</th></tr></thead>
+      <tbody>
+        <tr><td>Studio</td><td>49 m²</td><td>1</td><td>10</td><td class="hide-sm">Côté oued</td></tr>
+        <tr><td>Deux pièces</td><td>56 à 63 m²</td><td>2</td><td>30</td><td class="hide-sm">Côté oued ou côté rue</td></tr>
+        <tr><td>Trois pièces</td><td>84 m²</td><td>3</td><td>5</td><td class="hide-sm">Côté oued</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Voir les 45 logements</summary>
+      <table><thead><tr><th scope="col">N°</th><th scope="col">Étage</th><th scope="col">Type</th><th scope="col">Surface</th><th scope="col" class="hide-sm">Exposition</th><th scope="col"><span class="hide-sm">Fiche</span></th></tr></thead>
+      <tbody id="allUnits"></tbody></table>
+    </details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="in">
+    <div>
+      <h2>Visiter un logement</h2>
+      <p>Dans un vrai projet, cette partie mène au bureau de vente : un numéro, WhatsApp et un rendez-vous sur place. Les images viennent alors du modèle de l'architecte et de ses propres rendus.</p>
+    </div>
+    <div class="choice">
+      <small>Logement choisi</small>
+      <b id="choice">Aucun pour l'instant</b>
+      <a class="cta" href="#story" id="back">Choisir sur l'image</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Démonstration. Immeuble, plans, nom et chiffres fictifs. Les images et les vidéos sont des images de synthèse générées par IA (Google Gemini et Flow) à partir de notre maquette 3D : elles ne montrent pas un bâtiment réel.</footer>
+
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <button class="x" id="pClose" aria-label="Fermer la fiche">×</button>
+  <small id="pSub"></small>
+  <h3 id="pTitle"></h3>
+  <img class="ph" id="pPhoto" alt="">
+  <div class="thumbs" id="pThumbs"></div>
+  <div class="plan" id="pPlan"></div>
+  <dl class="specs" id="pSpecs"></dl>
+  <a class="cta" href="#contact" id="pCta">Demander une visite</a>
+  <a class="cta2" href="#contact" id="pWa">Écrire sur WhatsApp</a>
+  <p class="note">Plan indicatif tiré de la maquette. Photos : images de synthèse générées par IA à partir de la maquette, aménagement donné à titre d'exemple.</p>
+</aside>
+<div class="tip" id="tip"></div>
+<div class="demo">Démonstration, immeuble fictif, images de synthèse (IA)</div>
+
+<script>
+(() => {
+const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = rm || location.search.includes("still");
+const conn = navigator.connection || {};
+const light = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || "") || innerWidth < 760;
+const N = 160, FRAME = i => `media/frames/f${String(i + 1).padStart(3, "0")}.webp`;
+const IW = 1024, IH = 576;
+
+/* logements d'un étage, comme la maquette 3D (prototype 04) */
+const DEP = 7;
+const TYPES = { S: "Studio", T2: "Deux pièces", T3: "Trois pièces" };
+const ROOMS = { S: 1, T2: 2, T3: 3 };
+function layout(t, w, d) {
+  const L = { R: [], W: [], O: [], entry: 0 };
+  if (t === "S") {
+    L.R = [["Pièce de vie", 0, 0, w, d, "wood"], ["Salle d'eau", 0, 0, 2.4, 2.3, "tile"]];
+    L.W = [[2.4, 0, 2.4, 2.3], [0, 2.3, .75, 2.3], [1.65, 2.3, 2.4, 2.3]];
+    L.entry = 3.2; L.O = [[1.8, 2.2], [w - 1.4, 1.6]];
+  } else {
+    const c = 3.6, a = w - c, b = t === "T3" ? 3.2 : 0;
+    L.R.push(["Séjour et cuisine", b, 0, a, d, "wood"], [t === "T3" ? "Chambre 1" : "Chambre", a, 2.3, w, d, "wood"], ["Salle de bain", a, 0, w, 2.3, "tile"]);
+    L.W.push([a, 0, a, .9], [a, 1.75, a, 3.1], [a, 4, a, d], [a, 2.3, w, 2.3]);
+    L.entry = b + 1.1; L.O.push([(b + a) / 2, Math.min(3, a - b - 1)], [(a + w) / 2, 1.6]);
+    if (t === "T3") {
+      L.R.push(["Chambre 2", 0, 2.3, b, d, "wood"], ["Rangement et WC", 0, 0, b, 2.3, "tile"]);
+      L.W.push([b, 0, b, .9], [b, 1.75, b, 3.1], [b, 4, b, d], [0, 2.3, b, 2.3]);
+      L.O.push([b / 2, 1.6]);
+    }
+  }
+  return L;
+}
+// position de chaque logement sur la dernière image de la coupe (fraction de l'image)
+const SPOTS = [
+  { n: 1, side: 1, t: "T2", w: 8, x: .179, y: .618 }, { n: 2, side: 1, t: "S", w: 7, x: .324, y: .618 },
+  { n: 3, side: 1, t: "T3", w: 12, x: .509, y: .618 }, { n: 4, side: 1, t: "S", w: 7, x: .692, y: .618 },
+  { n: 5, side: 1, t: "T2", w: 8, x: .837, y: .618 },
+  { n: 6, side: -1, t: "T2", w: 8, x: .208, y: .364 }, { n: 7, side: -1, t: "T2", w: 9, x: .351, y: .364 },
+  { n: 8, side: -1, t: "T2", w: 9, x: .637, y: .364 }, { n: 9, side: -1, t: "T2", w: 8, x: .780, y: .364 },
+].map(u => ({ ...u, m2: u.w * DEP, L: layout(u.t, u.w, DEP) }));
+let level = 4;
+const PHOTOS = {
+  S: [["05_int_studio", "Pièce de vie"]],
+  T2: [["06_int_sejour_t2", "Séjour"], ["08_int_chambre", "Chambre"]],
+  T3: [["07_int_sejour_t3", "Séjour"], ["08_int_chambre", "Chambre"]],
+};
+const photo = n => `media/${n}.jpg`;
+setTimeout(() => Object.values(PHOTOS).flat().forEach(([n]) => { const i = new Image(); i.src = photo(n); }), 2500);
+const uid = u => level * 100 + u.n;
+
+/* séquence d'images */
+const cv = document.getElementById("seq"), cx = cv.getContext("2d");
+const imgs = new Array(N);
+let loaded = 0;
+function load(i) {
+  const im = new Image(); im.decoding = "async"; im.src = FRAME(i);
+  im.onload = () => { imgs[i] = im; loaded++; if (i === 0) need = true; };
+}
+load(0);
+// séquence chargée après le premier défilement (ou 1,2 s), une image sur deux sur téléphone ou connexion lente
+const STEP = light ? 2 : 1, KEY = [0, 79, N - 1];
+let started = false;
+function startLoad() {
+  if (started) return; started = true;
+  const order = []; for (let s = 16; s >= 1; s = s >> 1) for (let i = 0; i < N; i += s) if (!order.includes(i) && (i % STEP === 0 || KEY.includes(i))) order.push(i);
+  KEY.forEach(i => { if (!order.includes(i)) order.push(i); });
+  order.forEach((i, k) => i && setTimeout(() => load(i), 20 + k * 15));
+}
+addEventListener("scroll", startLoad, { once: true, passive: true });
+setTimeout(startLoad, 1200);
+
+let fit = { s: 1, dx: 0, dy: 0 };
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); need = true;
+}
+addEventListener("resize", resize);
+
+const story = document.getElementById("story");
+const prog = () => Math.min(1, Math.max(0, (scrollY - story.offsetTop) / (story.offsetHeight - innerHeight)));
+const ease = t => t * t * (3 - 2 * t);
+const P_END = .82;
+function frameAt(p) { if (rm) return p < .3 ? 0 : p < .7 ? 79 : N - 1; return Math.round(Math.min(1, p / P_END) * (N - 1)); }
+function nearest(i) { for (let k = 0; k < N; k++) { if (imgs[i - k]) return imgs[i - k]; if (imgs[i + k]) return imgs[i + k]; } return null; }
+
+let pS = 0, need = true, lastI = -1, lastZ = -1, lastStage = "";
+const stages = [...document.querySelectorAll("[data-stage]")];
+const tabs = [...document.querySelectorAll(".tabs button")];
+const floors = document.getElementById("floors"), hint = document.getElementById("hint"), veil = document.getElementById("veil");
+const hsLayer = document.getElementById("hs"), tip = document.getElementById("tip"), panel = document.getElementById("panel");
+
+function draw(p) {
+  const W = innerWidth, H = innerHeight;
+  const cover = Math.max(W / IW, H / IH);
+  let s = cover;
+  if (W / H < .8) { const k = ease(Math.min(1, Math.max(0, (p - .76) / .12))); s = cover + (W * 1.3 / IW - cover) * k; }
+  const dx = (W - IW * s) / 2, dy = (H - IH * s) / 2 - (W / H < .8 ? H * .04 * ease(Math.min(1, Math.max(0, (p - .76) / .12))) : 0);
+  fit = { s, dx, dy };
+  const im = nearest(frameAt(p));
+  cx.clearRect(0, 0, W, H);
+  if (im) { cx.fillStyle = "#05080e"; cx.fillRect(0, 0, W, H); cx.drawImage(im, dx, dy, IW * s, IH * s); }
+}
+
+const hsEls = SPOTS.map(u => {
+  const b = document.createElement("button");
+  b.className = "hs hide"; b.tabIndex = -1;
+  const showTip = () => { tip.innerHTML = `<img src="${photo(PHOTOS[u.t][0][0])}" alt=""><b>Logement ${uid(u)}</b>${TYPES[u.t]}, ${u.m2} m²`; tip.classList.add("on"); };
+  b.addEventListener("mouseenter", showTip);
+  b.addEventListener("focus", () => { showTip(); const r = b.getBoundingClientRect(); tip.style.transform = `translate(${Math.min(r.right + 10, innerWidth - 250)}px, ${Math.max(10, r.top - 150)}px)`; });
+  b.addEventListener("mouseleave", () => tip.classList.remove("on"));
+  b.addEventListener("blur", () => tip.classList.remove("on"));
+  b.addEventListener("click", () => openUnit(u));
+  hsLayer.appendChild(b); u.el = b; return b;
+});
+function label() { SPOTS.forEach(u => { u.el.textContent = uid(u); u.el.setAttribute("aria-label", `Logement ${uid(u)}, ${TYPES[u.t].toLowerCase()}, ${u.m2} m²`); }); }
+label();
+function placeSpots() { SPOTS.forEach(u => { u.el.style.transform = `translate(${fit.dx + u.x * IW * fit.s}px, ${fit.dy + u.y * IH * fit.s}px)`; }); }
+
+floors.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  level = +b.dataset.l; floors.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); label(); closeUnit();
+}));
+
+function planSVG(u) {
+  const { L, w } = u, d = DEP, s = 30, pad = 6, W = w * s + pad * 2, Hh = d * s + pad * 2 + 22;
+  const fill = { wood: "#e6d6bf", tile: "#dfe3e4" }, X = x => pad + x * s, Y = v => pad + v * s;
+  let o = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Plan du logement ${uid(u)}" font-family="Archivo, sans-serif">`;
+  L.R.forEach(([, u0, v0, u1, v1, f]) => { o += `<rect x="${X(u0)}" y="${Y(v0)}" width="${(u1 - u0) * s}" height="${(v1 - v0) * s}" fill="${fill[f]}"/>`; });
+  L.R.forEach(([n, u0, v0, u1, v1], i) => {
+    if (i === 0 && u.t === "S") { o += `<text x="${X(3.1)}" y="${Y(4.6)}" font-size="11" fill="#2a3340">${n}</text>`; return; }
+    o += `<text x="${X((u0 + u1) / 2)}" y="${Y((v0 + v1) / 2) + 4}" font-size="${(u1 - u0) < 2.6 ? 9 : 11}" text-anchor="middle" fill="#2a3340">${n}</text>`;
+  });
+  L.W.forEach(([u0, v0, u1, v1]) => { o += `<line x1="${X(u0)}" y1="${Y(v0)}" x2="${X(u1)}" y2="${Y(v1)}" stroke="#1d2633" stroke-width="3"/>`; });
+  const e0 = L.entry - .45, e1 = L.entry + .45;
+  o += `<path d="M${X(e1)} ${Y(0)}H${X(w)}V${Y(d)}H${X(0)}V${Y(0)}H${X(e0)}" fill="none" stroke="#1d2633" stroke-width="5" stroke-linejoin="round"/>`;
+  L.O.forEach(([c, wd]) => { o += `<line x1="${X(c - wd / 2)}" y1="${Y(d)}" x2="${X(c + wd / 2)}" y2="${Y(d)}" stroke="#7fb0d6" stroke-width="5"/>`; });
+  return o + `<text x="${X(w / 2)}" y="${Hh - 6}" font-size="11" text-anchor="middle" fill="#6a7480">${u.side === 1 ? "Côté oued, balcon" : "Côté rue"}</text></svg>`;
+}
+let current = null, opener = null, fromList = false;
+function openUnit(u, list = false) {
+  opener = document.activeElement; fromList = list;
+  current = u; hsEls.forEach(e => e.classList.toggle("sel", e === u.el));
+  document.getElementById("pSub").textContent = `${level === 1 ? "1er" : level + "e"} étage, ${u.side === 1 ? "côté oued" : "côté rue"}`;
+  document.getElementById("pTitle").textContent = `Logement ${uid(u)}, ${TYPES[u.t].toLowerCase()}`;
+  const ph = document.getElementById("pPhoto"), th = document.getElementById("pThumbs");
+  const show = k => { const [n, lab] = PHOTOS[u.t][k]; ph.src = photo(n); ph.alt = `${lab} du logement ${uid(u)}, image de synthèse`; th.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === k)); };
+  th.innerHTML = PHOTOS[u.t].length > 1 ? PHOTOS[u.t].map(([n, lab]) => `<button aria-label="Voir : ${lab}"><img src="${photo(n)}" alt=""></button>`).join("") : "";
+  th.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => show(k)));
+  show(0);
+  document.getElementById("pPlan").innerHTML = planSVG(u);
+  document.getElementById("pSpecs").innerHTML = `<div><dt>Surface</dt><dd>${u.m2} m²</dd></div><div><dt>Pièces</dt><dd>${ROOMS[u.t]}</dd></div><div><dt>Exposition</dt><dd>${u.side === 1 ? "Oued, balcon filant" : "Rue"}</dd></div><div><dt>Prix</dt><dd>Sur demande</dd></div>`;
+  panel.classList.add("open");
+  document.getElementById("choice").textContent = `Logement ${uid(u)}, ${TYPES[u.t].toLowerCase()}, ${u.m2} m²`;
+  document.getElementById("pClose").focus({ preventScroll: true });
+}
+function closeUnit() {
+  const wasOpen = panel.classList.contains("open");
+  current = null; fromList = false; panel.classList.remove("open"); hsEls.forEach(e => e.classList.remove("sel"));
+  if (wasOpen && opener && opener.focus) opener.focus({ preventScroll: true });
+}
+function openAt(lv, u) {
+  level = lv; floors.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.l === lv)); label(); openUnit(u, true);
+}
+const tb = document.getElementById("allUnits");
+for (let lv = 1; lv <= 5; lv++) SPOTS.forEach(u => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${lv * 100 + u.n}</td><td>${lv === 1 ? "1er" : lv + "e"}</td><td>${TYPES[u.t]}</td><td>${u.m2} m²</td><td class="hide-sm">${u.side === 1 ? "Oued, balcon" : "Rue"}</td><td><button class="tbtn" aria-label="Voir la fiche du logement ${lv * 100 + u.n}">Voir</button></td>`;
+  tr.querySelector("button").addEventListener("click", () => openAt(lv, u));
+  tb.appendChild(tr);
+});
+document.getElementById("pClose").addEventListener("click", closeUnit);
+addEventListener("keydown", e => { if (e.key === "Escape") closeUnit(); });
+addEventListener("pointermove", e => { tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 14}px)`; });
+
+const STOPS = { hero: 0, roof: .43, homes: .95 };
+function go(k) {
+  if (k === "street") { document.getElementById("rue").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); return; }
+  scrollTo({ top: story.offsetTop + STOPS[k] * (story.offsetHeight - innerHeight), behavior: reduce ? "auto" : "smooth" });
+}
+tabs.forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+document.getElementById("back").addEventListener("click", e => { e.preventDefault(); go("homes"); });
+
+/* vidéo de la rue : lecture seulement quand elle est à l'écran */
+const vr = document.getElementById("vrue"), vb = document.getElementById("vbtn");
+let userPaused = reduce;
+vb.textContent = userPaused ? "Lecture" : "Pause";
+vb.addEventListener("click", () => { userPaused = !userPaused; vb.textContent = userPaused ? "Lecture" : "Pause"; vb.setAttribute("aria-pressed", userPaused); userPaused ? vr.pause() : vr.play().catch(() => {}); });
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !userPaused) { vr.preload = "auto"; vr.play().catch(() => {}); } else vr.pause(); }), { threshold: .25 }).observe(vr);
+
+function update() {
+  const p = prog();
+  pS = reduce ? p : pS + (p - pS) * .12;
+  const i = frameAt(pS);
+  const z = innerWidth / innerHeight < .8 ? Math.round(Math.min(1, Math.max(0, (pS - .76) / .12)) * 200) : 0;
+  if (i !== lastI || z !== lastZ || need) { draw(pS); placeSpots(); lastI = i; lastZ = z; need = false; }
+  const inRue = document.getElementById("rue").getBoundingClientRect().top < innerHeight * .5;
+  const st = inRue ? "street" : pS < .1 ? "hero" : pS > .34 && pS < .55 ? "roof" : pS > .86 && p > .86 ? "homes" : "";
+  if (st !== lastStage) {
+    lastStage = st;
+    stages.forEach(s => s.classList.toggle("off", s.dataset.stage !== st));
+    tabs.forEach(b => b.setAttribute("aria-current", b.dataset.go === st));
+    floors.classList.toggle("off", st !== "homes");
+    veil.classList.toggle("off", st === "homes");
+    hint.style.opacity = st === "hero" ? 1 : 0;
+    hsEls.forEach(e => { e.classList.toggle("hide", st !== "homes"); e.tabIndex = st === "homes" ? 0 : -1; });
+    if (st !== "homes") { if (!fromList) closeUnit(); tip.classList.remove("on"); }
+  }
+}
+function tick() { update(); requestAnimationFrame(tick); }
+addEventListener("scroll", () => { if (reduce) update(); }, { passive: true });
+resize(); update(); requestAnimationFrame(tick);
+window.riveDebug = { state: () => ({ p: prog(), pS, lastStage, rueTop: document.getElementById("rue").getBoundingClientRect().top, ih: innerHeight }), go, openUnit: n => openUnit(SPOTS.find(u => u.n === n)), loaded: () => loaded };
+})();
+</script>
+</body>
+</html>
