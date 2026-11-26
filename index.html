@@ -402,7 +402,7 @@ function planSVG(u) {
 }
 let current = null, opener = null, fromList = false;
 function openUnit(u, list = false) {
-  opener = document.activeElement; fromList = list;
+  opener = document.activeElement; fromList = list; tip.classList.remove("on");
   current = u; hsEls.forEach(e => e.classList.toggle("sel", e === u.el));
   document.getElementById("pSub").textContent = `${level === 1 ? "1er" : level + "e"} étage, ${u.side === 1 ? "côté oued" : "côté rue"}`;
   document.getElementById("pTitle").textContent = `Logement ${uid(u)}, ${TYPES[u.t].toLowerCase()}`;
@@ -419,7 +419,7 @@ function openUnit(u, list = false) {
 }
 function closeUnit() {
   const wasOpen = panel.classList.contains("open");
-  current = null; fromList = false; panel.classList.remove("open"); hsEls.forEach(e => e.classList.remove("sel"));
+  current = null; fromList = false; panel.classList.remove("open"); tip.classList.remove("on"); hsEls.forEach(e => e.classList.remove("sel"));
   if (wasOpen && opener && opener.focus) opener.focus({ preventScroll: true });
 }
 function openAt(lv, u) {
