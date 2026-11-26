@@ -371,7 +371,7 @@ const hsEls = SPOTS.map(u => {
   b.className = "hs hide"; b.tabIndex = -1;
   const showTip = () => { tip.innerHTML = `<img src="${photo(PHOTOS[u.t][0][0])}" alt=""><b>Logement ${uid(u)}</b>${TYPES[u.t]}, ${u.m2} m²`; tip.classList.add("on"); };
   b.addEventListener("mouseenter", showTip);
-  b.addEventListener("focus", () => { showTip(); const r = b.getBoundingClientRect(); tip.style.transform = `translate(${Math.min(r.right + 10, innerWidth - 250)}px, ${Math.max(10, r.top - 150)}px)`; });
+  b.addEventListener("focus", () => { if (!b.matches(":focus-visible")) return; showTip(); const r = b.getBoundingClientRect(); tip.style.transform = `translate(${Math.min(r.right + 10, innerWidth - 250)}px, ${Math.max(10, r.top - 150)}px)`; });
   b.addEventListener("mouseleave", () => tip.classList.remove("on"));
   b.addEventListener("blur", () => tip.classList.remove("on"));
   b.addEventListener("click", () => openUnit(u));

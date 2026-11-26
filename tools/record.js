@@ -38,7 +38,7 @@ async function run(name, viewport, mobile, url, out) {
   await shot("3_fiche_403");
   const thumbs = page.locator("#pThumbs button");
   if (await thumbs.count() > 1) { await thumbs.nth(1).click(); await pause(page, 1800); await thumbs.nth(0).click(); await pause(page, 800); }
-  await page.locator("#pClose").click(); await pause(page, 800);
+  await page.locator("#pClose").click(); await page.mouse.move(5, 5); await pause(page, 800);
   // côté rue, puis la liste des logements
   const rue = await page.evaluate(() => document.getElementById("rue").offsetTop);
   await smoothScroll(page, await page.evaluate(() => scrollY), rue, 2500);
