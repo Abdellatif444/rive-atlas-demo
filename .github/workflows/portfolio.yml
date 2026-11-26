@@ -1,0 +1,44 @@
+# Vidéo et captures de cette démonstration (26/11/2026)
+# de démonstration Rive Atlas pour le portfolio Upwork et Fiverr. Enregistré sur Actions, pas sur le PC.
+# Lancement à la main seulement.
+name: Portfolio Rive Atlas
+on: workflow_dispatch
+
+jobs:
+  enregistrement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Enregistrement du site en ligne
+        working-directory: tools
+        run: |
+          npm init -y > /dev/null
+          npm i --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node record.js https://abdellatif444.github.io/rive-atlas-demo/ "$GITHUB_WORKSPACE/sortie"
+
+      - name: Conversion en MP4 (H.264, sans son)
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          cd sortie
+          for n in ordinateur telephone; do
+            debut=$(grep "^$n " timing.txt | sed 's/.*debut_utile=\([0-9.]*\).*/\1/')
+            ffmpeg -y -loglevel error -ss "$debut" -i "$n.webm" -vf "fps=30,format=yuv420p" -c:v libx264 -crf 22 -preset slow -movflags +faststart -an "rive_atlas_$n.mp4"
+            ffmpeg -i "rive_atlas_$n.mp4" 2>&1 | grep Duration
+          done
+          rm -rf brut_* *.webm
+          ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-rive-atlas
+          path: sortie/
+          retention-days: 7
